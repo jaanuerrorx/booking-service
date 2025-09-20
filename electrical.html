@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrical Repairs - Home Services</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">Home Services</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mechanic.html">Mechanic Services</a></li>
+                <li><a href="electrical.html" class="active">Electrical Repairs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="service-page">
+        <section class="service-hero">
+            <h1>Professional Electrical Repair Services</h1>
+            <p>Expert electrical solutions for your home</p>
+        </section>
+
+        <section class="service-details">
+            <div class="service-list">
+                <h2>Our Services</h2>
+                <div class="service-item" data-aos="fade-up">
+                    <h3>Wiring Installation</h3>
+                    <p>New wiring installation and upgrades</p>
+                    <span class="price">Starting from ₹8,300</span>
+                </div>
+                <div class="service-item" data-aos="fade-up" data-aos-delay="100">
+                    <h3>Circuit Repairs</h3>
+                    <p>Circuit breaker and panel repairs</p>
+                    <span class="price">Starting from ₹6,640</span>
+                </div>
+                <div class="service-item" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Lighting Setup</h3>
+                    <p>Installation and repair of lighting systems</p>
+                    <span class="price">Starting from ₹4,980</span>
+                </div>
+                <div class="service-item" data-aos="fade-up" data-aos-delay="300">
+                    <h3>Emergency Services</h3>
+                    <p>24/7 emergency electrical repairs</p>
+                    <span class="price">Starting from ₹9,960</span>
+                </div>
+            </div>
+            
+            <div class="map-section">
+        <h2>Find Electricians Near You</h2>
+        <div id="map">
+            <div class="map-error-message" id="map-error">
+                <p>Unable to load Google Maps. The API key may require billing activation.</p>
+                <p>Please check the Google Maps API key configuration.</p>
+            </div>
+        </div>
+    </div>
+
+            <div class="booking-form" id="booking-section">
+                <h2>Book an Electrician</h2>
+                <form id="electrical-booking" onsubmit="handleSubmit(event, 'electrical-booking')">
+                    <div class="form-group">
+                        <label for="name">Full Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone:</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Type:</label>
+                        <select id="service" name="service" required>
+                            <option value="">Select a service</option>
+                            <option value="wiring">Wiring Installation</option>
+                            <option value="circuit">Circuit Repairs</option>
+                            <option value="lighting">Lighting Setup</option>
+                            <option value="emergency">Emergency Services</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Service Address:</label>
+                        <textarea id="address" name="address" rows="2" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Date:</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time:</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="issue">Describe the Issue:</label>
+                        <textarea id="issue" name="issue" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Book Appointment</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Home Services. All rights reserved.</p>
+        <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAOVYRIgupAurZup5y1PRh8Ismb1A3lLao&libraries=places&callback=initMap" async defer></script>
+    </footer>
+
+    <!-- Chatbot UI -->
+    <button id="chatbot-toggle" aria-label="Open chat" title="Chat with us">
+        💬
+    </button>
+    <div id="chatbot-container" class="chatbot-hidden" aria-live="polite">
+        <div class="chatbot-header">
+            <span>Ask Home Services</span>
+            <button id="chatbot-close" aria-label="Close chat">&times;</button>
+        </div>
+        <div id="chatbot-messages" class="chatbot-messages"></div>
+        <form id="chatbot-form" autocomplete="off">
+            <input type="text" id="chatbot-input" placeholder="Type your question..." aria-label="Type your question" required />
+            <button type="submit" aria-label="Send">Send</button>
+        </form>
+    </div>
+</body>
+</html>

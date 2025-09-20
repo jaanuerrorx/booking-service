@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Services - Mechanic & Electrical Repairs</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">Home Services</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="mechanic.html">Mechanic Services</a></li>
+                <li><a href="electrical.html">Electrical Repairs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Professional Home & Auto Services</h1>
+            <p>Your trusted partner for mechanic and electrical repair services</p>
+        </section>
+
+        <section class="services">
+            <div class="service-card" data-aos="fade-up">
+                <h2>Mechanic Services</h2>
+                <p>Expert auto repair and maintenance services</p>
+                <ul>
+                    <li>Engine Diagnostics</li>
+                    <li>Brake Services</li>
+                    <li>Oil Changes</li>
+                    <li>Tire Services</li>
+                </ul>
+                <a href="mechanic.html" class="btn">Book a Mechanic</a>
+            </div>
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <h2>Electrical Repairs</h2>
+                <p>Professional home electrical solutions</p>
+                <ul>
+                    <li>Wiring Installation</li>
+                    <li>Circuit Repairs</li>
+                    <li>Lighting Setup</li>
+                    <li>Emergency Services</li>
+                </ul>
+                <a href="electrical.html" class="btn">Book an Electrician</a>
+            </div>
+        </section>
+
+        <section class="why-choose-us">
+            <h2>Why Choose Us</h2>
+            <div class="features">
+                <div class="feature why-choose-item" data-aos="fade-up">
+                    <h3>Expert Professionals</h3>
+                    <p>Certified and experienced technicians</p>
+                </div>
+                <div class="feature why-choose-item" data-aos="fade-up" data-aos-delay="100">
+                    <h3>Quick Service</h3>
+                    <p>Fast response and efficient solutions</p>
+                </div>
+                <div class="feature why-choose-item" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Quality Work</h3>
+                    <p>Guaranteed satisfaction with our service</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Home Services. All rights reserved.</p>
+    </footer>
+
+
+    <!-- Chatbot UI -->
+    <button id="chatbot-toggle" aria-label="Open chat" title="Chat with us">
+        💬
+    </button>
+    <div id="chatbot-container" class="chatbot-hidden" aria-live="polite">
+        <div class="chatbot-header">
+            <span>Ask Home Services</span>
+            <button id="chatbot-close" aria-label="Close chat">&times;</button>
+        </div>
+        <div id="chatbot-messages" class="chatbot-messages"></div>
+        <form id="chatbot-form" autocomplete="off">
+            <input type="text" id="chatbot-input" placeholder="Type your question..." aria-label="Type your question" required />
+            <button type="submit" aria-label="Send">Send</button>
+        </form>
+    </div>
+    </footer>
+</body>
+</html>

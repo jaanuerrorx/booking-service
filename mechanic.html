@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Mechanic - Home Services</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">Home Services</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mechanic.html" class="active">Mechanic Services</a></li>
+                <li><a href="electrical.html">Electrical Repairs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="service-page">
+        <section class="service-hero">
+            <h1>Professional Mechanic Services</h1>
+            <p>Expert auto repair and maintenance solutions</p>
+        </section>
+
+        <section class="service-details">
+            <div class="service-list">
+                <h2>Our Services</h2>
+                <div class="service-item" data-aos="fade-up">
+                    <h3>Engine Diagnostics</h3>
+                    <p>Complete computer diagnostics and troubleshooting</p>
+                    <span class="price">Starting from ₹4,150</span>
+                </div>
+                <div class="service-item" data-aos="fade-up" data-aos-delay="100">
+                    <h3>Brake Services</h3>
+                    <p>Brake pad replacement and system maintenance</p>
+                    <span class="price">Starting from ₹6,640</span>
+                </div>
+                <div class="service-item" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Oil Changes</h3>
+                    <p>Full synthetic and conventional oil changes</p>
+                    <span class="price">Starting from ₹3,320</span>
+                </div>
+                <div class="service-item" data-aos="fade-up" data-aos-delay="300">
+                    <h3>Tire Services</h3>
+                    <p>Rotation, balancing, and replacement</p>
+                    <span class="price">Starting from ₹2,490</span>
+                </div>
+            </div>
+            <div class="map-section">
+        <h2>Find Mechanics Near You</h2>
+        <div id="map">
+            <div class="map-error-message" id="map-error">
+                <p>Unable to load Google Maps. The API key may require billing activation.</p>
+                <p>Please check the Google Maps API key configuration.</p>
+            </div>
+        </div>
+    </div>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAOVYRIgupAurZup5y1PRh8Ismb1A3lLao&libraries=places&callback=initMap" async defer></script>
+
+            <div class="booking-form" id="booking-section">
+                <h2>Book a Mechanic</h2>
+                <form id="mechanic-booking" onsubmit="handleSubmit(event, 'mechanic-booking')">
+                    <div class="form-group">
+                        <label for="name">Full Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone:</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mechanic">Select Mechanic:</label>
+                        <select id="mechanic" name="mechanic" required>
+                            <option value="">Choose a mechanic</option>
+                            <option value="Dullappally Auto Repair">Dullappally Auto Repair</option>
+                            <option value="Maisammaguda Motors">Maisammaguda Motors</option>
+                            <option value="Kompally Car Service">Kompally Car Service</option>
+                            <option value="Highway Auto Center">Highway Auto Center</option>
+                            <option value="Express Car Care">Express Car Care</option>
+                            <option value="Medchal Garage">Medchal Garage</option>
+                            <option value="Elite Auto Works">Elite Auto Works</option>
+                            <option value="Budget Car Repair">Budget Car Repair</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Type:</label>
+                        <select id="service" name="service" required>
+                            <option value="">Select a service</option>
+                            <option value="engine">Engine Diagnostics</option>
+                            <option value="brake">Brake Services</option>
+                            <option value="oil">Oil Change</option>
+                            <option value="tire">Tire Services</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Date:</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time:</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Additional Notes:</label>
+                        <textarea id="notes" name="notes" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Book Appointment</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Home Services. All rights reserved.</p>
+    </footer>
+
+    <!-- Chatbot UI -->
+    <button id="chatbot-toggle" aria-label="Open chat" title="Chat with us">
+        💬
+    </button>
+    <div id="chatbot-container" class="chatbot-hidden" aria-live="polite">
+        <div class="chatbot-header">
+            <span>Ask Home Services</span>
+            <button id="chatbot-close" aria-label="Close chat">&times;</button>
+        </div>
+        <div id="chatbot-messages" class="chatbot-messages"></div>
+        <form id="chatbot-form" autocomplete="off">
+            <input type="text" id="chatbot-input" placeholder="Type your question..." aria-label="Type your question" required />
+            <button type="submit" aria-label="Send">Send</button>
+        </form>
+    </div>
+    </footer>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out'
+        });
+    </script>
+</body>
+</html>
